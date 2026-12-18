@@ -1,0 +1,157 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Profit Estimator | Crossroads Construction Co.</title>
+    <meta
+      content="Estimate home equity, construction sale profit, monthly rental cash flow or subdivision profit with your own numbers."
+      name="description"
+    />
+    <meta content="#252927" name="theme-color" />
+    <meta content="strict-origin-when-cross-origin" name="referrer" />
+    <link href="assets/img/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="assets/img/crossroads-180.png" rel="apple-touch-icon" />
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+    <link href="assets/css/main.css" rel="stylesheet" />
+    <!-- =======================================================
+  * Template Name: Arco
+  * Template URL: https://bootstrapmade.com/arco-bootstrap-interior-design-template/
+  * Updated: Nov 28 2026 with Bootstrap v5.3.9
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+    <script defer="" src="assets/js/main.js"></script>
+    <link href="assets/css/tools.css" rel="stylesheet" />
+    <script defer="" src="assets/js/tools.js"></script>
+  </head>
+  <body class="profit-estimator-page">
+    <a class="visually-hidden-focusable skip" href="#main">Skip to content</a>
+    <header class="header sticky-top" id="header">
+      <div class="container d-flex align-items-center justify-content-between">
+        <a aria-label="Crossroads Construction Co. home" class="logo" href="index.html">
+          <img alt="Crossroads Construction Co." height="120" src="assets/img/crossroads.svg" width="623" />
+        </a>
+        <nav aria-label="Main" class="navmenu" id="navmenu">
+          <ul>
+            <li><a data-go="project-planning" href="project-planning.html">Project planning</a></li>
+            <li><span aria-current="page" class="here">Profit estimator</span></li>
+          </ul>
+        </nav>
+        <div class="head-actions">
+          <a class="btn-arc" data-discuss="" href="contact.html">
+            <i aria-hidden="true" class="bi bi-pencil-square"></i>
+            <span>Discuss a project</span>
+          </a>
+          <button
+            aria-controls="navmenu"
+            aria-expanded="false"
+            aria-label="Open menu"
+            class="mobile-nav-toggle only-m"
+          >
+            <i aria-hidden="true" class="bi bi-list"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="main" id="main">
+      <div class="container workspace" id="estimate">
+        <div class="tool-title">
+          <span class="arc-mono eyebrow">Profit estimator</span>
+          <h1>Run the numbers.</h1>
+          <p>Choose a scenario and enter your own figures. For early planning only.</p>
+        </div>
+        <div aria-label="Financial scenario" class="tabset" role="group">
+          <button aria-pressed="false" data-tab="value" type="button">
+            <i aria-hidden="true" class="bi bi-house-door"></i>
+            <span>Home equity</span>
+          </button>
+          <button aria-pressed="true" data-tab="sale" type="button">
+            <i aria-hidden="true" class="bi bi-tag"></i>
+            <span>Build &amp; sell</span>
+          </button>
+          <button aria-pressed="false" data-tab="rent" type="button">
+            <i aria-hidden="true" class="bi bi-houses"></i>
+            <span>Rental income</span>
+          </button>
+          <button aria-pressed="false" data-tab="lots" type="button">
+            <i aria-hidden="true" class="bi bi-map"></i>
+            <span>Lot sales</span>
+          </button>
+        </div>
+        <div class="workgrid">
+          <section class="paper-panel">
+            <div class="panel-head">
+              <h2 id="calc-heading">Sale &amp; costs</h2>
+              <button id="calc-reset" type="button">
+                <i aria-hidden="true" class="bi bi-arrow-counterclockwise"></i>
+                Reset
+              </button>
+            </div>
+            <div hidden="" id="calc-context"></div>
+            <div class="fields" id="calc-fields"></div>
+            <p class="form-warning" id="calc-error" role="alert"></p>
+            <details id="math">
+              <summary>How it’s calculated</summary>
+              <p></p>
+            </details>
+          </section>
+          <section class="dark-sheet">
+            <div class="sheet-caption arc-mono">
+              <span id="mode-name">Your estimate</span>
+              <span id="location-caption">RGV</span>
+            </div>
+            <div aria-hidden="true" id="units-view"></div>
+            <div aria-live="polite" id="metrics">
+              <div id="headline"></div>
+              <strong id="outcome"></strong>
+              <p id="result-note"></p>
+              <dl id="details"></dl>
+            </div>
+            <div class="next-steps">
+              <label class="consent" id="include-wrap">
+                <input checked="" id="share-result" type="checkbox" />
+                Include this estimate in my inquiry
+              </label>
+              <label class="consent" hidden="" id="rental-wrap">
+                <input id="rent-help" type="checkbox" />
+                I’d like help managing a rental
+              </label>
+              <a class="btn-arc" href="contact.html" id="discuss">
+                <i aria-hidden="true" class="bi bi-chat-square-text"></i>
+                Discuss this project
+              </a>
+            </div>
+          </section>
+        </div>
+        <noscript>Enable JavaScript to use the estimator.</noscript>
+      </div>
+    </main>
+    <footer class="footer dark-background" id="footer">
+      <div class="container footbar">
+        <div class="foot-id">
+          <img
+            alt="Crossroads Construction Co."
+            height="120"
+            src="assets/img/crossroads-light.svg"
+            width="623"
+          />
+          <span>RGV, TX</span>
+        </div>
+        <nav aria-label="Inquiries">
+          <a href="contact.html?route=bid">Invite us to bid</a>
+          <a href="contact.html?route=work">Work with us</a>
+        </nav>
+        <div class="footcredit">
+          <span>
+            ©
+            <span data-year="">2026</span>
+          </span>
+          <a href="https://farodigitalstudio.com/" rel="noopener" target="_blank">Powered by Faro</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

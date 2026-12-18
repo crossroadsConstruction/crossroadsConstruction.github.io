@@ -1,0 +1,186 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Project Planning | Crossroads Construction Co.</title>
+    <meta
+      content="Use your site and project details to explore a home, ADU, multifamily build or subdivision in the RGV."
+      name="description"
+    />
+    <meta content="#252927" name="theme-color" />
+    <meta content="strict-origin-when-cross-origin" name="referrer" />
+    <link href="assets/img/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="assets/img/crossroads-180.png" rel="apple-touch-icon" />
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+    <link href="assets/css/main.css" rel="stylesheet" />
+    <!-- =======================================================
+  * Template Name: Arco
+  * Template URL: https://bootstrapmade.com/arco-bootstrap-interior-design-template/
+  * Updated: Nov 28 2026 with Bootstrap v5.3.9
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+    <script defer="" src="assets/js/main.js"></script>
+    <link href="assets/css/tools.css" rel="stylesheet" />
+    <script defer="" src="assets/js/tools.js"></script>
+  </head>
+  <body class="project-planning-page">
+    <a class="visually-hidden-focusable skip" href="#main">Skip to content</a>
+    <header class="header sticky-top" id="header">
+      <div class="container d-flex align-items-center justify-content-between">
+        <a aria-label="Crossroads Construction Co. home" class="logo" href="index.html">
+          <img alt="Crossroads Construction Co." height="120" src="assets/img/crossroads.svg" width="623" />
+        </a>
+        <nav aria-label="Main" class="navmenu" id="navmenu">
+          <ul>
+            <li><span aria-current="page" class="here">Project planning</span></li>
+            <li><a data-go="profit-estimator" href="profit-estimator.html">Profit estimator</a></li>
+          </ul>
+        </nav>
+        <div class="head-actions">
+          <a class="btn-arc" data-discuss="" href="contact.html">
+            <i aria-hidden="true" class="bi bi-pencil-square"></i>
+            <span>Discuss a project</span>
+          </a>
+          <button
+            aria-controls="navmenu"
+            aria-expanded="false"
+            aria-label="Open menu"
+            class="mobile-nav-toggle only-m"
+          >
+            <i aria-hidden="true" class="bi bi-list"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="main" id="main">
+      <div class="container workspace" id="plan">
+        <div class="tool-title">
+          <span class="arc-mono eyebrow">Project planning</span>
+          <h1>What do you want to build?</h1>
+          <p>Choose a project and fill in what you know. You can leave the rest open.</p>
+        </div>
+        <div aria-label="Choose a project" class="tabset project-choices" role="group">
+          <button aria-pressed="true" data-tab="home" type="button">
+            <svg aria-hidden="true" viewBox="0 0 64 60">
+              <path
+                d="M2 26L32 4L62 26M8 22V55H56V22M25 55V32H38V55M14 30H20V41H14ZM43 30H50V41H43ZM3 55H61M11 23H52M46 14V7H52V19"
+              ></path>
+            </svg>
+            <span>Custom home</span>
+          </button>
+          <button aria-pressed="false" data-tab="adu" type="button">
+            <svg aria-hidden="true" viewBox="0 0 64 60">
+              <path
+                d="M2 28L22 11L42 28M6 25V52H23M13 52V34H23V52M24 38L43 22L62 38M29 35V52H58V35M36 52V40H43V52M49 40H53V46H49ZM2 52H62"
+              ></path>
+            </svg>
+            <span>Casita / ADU</span>
+          </button>
+          <button aria-pressed="false" data-tab="multi" type="button">
+            <svg aria-hidden="true" viewBox="0 0 64 60">
+              <path
+                d="M1 23L17 9L32 23L47 9L63 23M5 20V54H59V20M32 22V54M5 28H59M10 54V37H18V54M46 54V37H54V54M23 36H27V43H23ZM37 36H41V43H37ZM1 54H63M15 21H20M44 21H49"
+              ></path>
+            </svg>
+            <span>Multifamily</span>
+          </button>
+          <button aria-pressed="false" data-tab="development" type="button">
+            <svg aria-hidden="true" viewBox="0 0 64 60">
+              <path d="M5 7H59V53H5ZM5 28H59M5 35H59M25 7V28M42 7V28M24 35V53M44 35V53"></path>
+              <path d="M10 31.5H57" stroke-dasharray="3 5" stroke-width="1.3"></path>
+            </svg>
+            <span>Subdivision</span>
+          </button>
+        </div>
+        <div class="workgrid">
+          <section class="paper-panel">
+            <div class="panel-head">
+              <h2>Your site</h2>
+              <button id="plan-clear" type="button">
+                <i aria-hidden="true" class="bi bi-arrow-counterclockwise"></i>
+                Reset
+              </button>
+            </div>
+            <div class="fields">
+              <label>
+                Property status
+                <select id="status">
+                  <option value="">Choose if known</option>
+                  <option>I own the property</option>
+                  <option>Under contract</option>
+                  <option>Considering a site</option>
+                  <option>Still looking</option>
+                </select>
+              </label>
+              <label>
+                County
+                <select id="county">
+                  <option value="">Still deciding</option>
+                  <option>Cameron</option>
+                  <option>Hidalgo</option>
+                  <option>Willacy</option>
+                  <option>Other</option>
+                </select>
+              </label>
+            </div>
+            <h2 class="linehead" id="build-kind">Your home</h2>
+            <div class="fields" id="plan-fields"></div>
+            <p class="form-warning" id="plan-error" role="alert"></p>
+          </section>
+          <section class="project-output">
+            <figure id="concept">
+              <img alt="" height="450" id="pl-visual" src="assets/plans/drawing-courtyard.svg" width="800" />
+              <div id="pl-sketch" hidden aria-hidden="true"></div>
+              <figcaption class="arc-mono">Concept sketch</figcaption>
+            </figure>
+            <div aria-live="polite" class="live-plan">
+              <div class="arc-mono" id="plan-region"></div>
+              <h2 id="plan-result"></h2>
+              <dl id="plan-facts"></dl>
+              <p id="plan-hint"></p>
+            </div>
+          </section>
+        </div>
+        <div class="finish-row">
+          <p id="plan-next">Carry your plan into the estimator or send it for discussion.</p>
+          <div>
+            <a class="quiet" href="contact.html" id="plan-ask">Discuss this plan</a>
+            <a class="btn-arc" href="profit-estimator.html" id="plan-calc">
+              <i aria-hidden="true" class="bi bi-calculator"></i>
+              <span>Estimate returns</span>
+            </a>
+          </div>
+        </div>
+        <noscript>Enable JavaScript to plan your project.</noscript>
+      </div>
+    </main>
+    <footer class="footer dark-background" id="footer">
+      <div class="container footbar">
+        <div class="foot-id">
+          <img
+            alt="Crossroads Construction Co."
+            height="120"
+            src="assets/img/crossroads-light.svg"
+            width="623"
+          />
+          <span>RGV, TX</span>
+        </div>
+        <nav aria-label="Inquiries">
+          <a href="contact.html?route=bid">Invite us to bid</a>
+          <a href="contact.html?route=work">Work with us</a>
+        </nav>
+        <div class="footcredit">
+          <span>
+            ©
+            <span data-year="">2026</span>
+          </span>
+          <a href="https://farodigitalstudio.com/" rel="noopener" target="_blank">Powered by Faro</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
