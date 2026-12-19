@@ -102,3 +102,80 @@
     obs.observe(stages);
   }
 })();
+
+/* Crossroads measurement. This file is deferred once on each of the four pages. */
+(() => {
+  'use strict';
+  // Keep offline reviews and local development out of production analytics.
+  if (!/^https?:$/.test(location.protocol) ||
+      /^(?:localhost|.*\.localhost|127(?:\.\d+){3}|0\.0\.0\.0|\[::1\])$/i.test(location.hostname)) return;
+  if (document.querySelector('script[src*="gtm.js?id=GTM-PJR275XH"]')) return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+
+  // Report paths only. URLs can contain project details and optional financial summaries.
+  const settings = {
+    page_location: location.origin + location.pathname,
+    page_referrer: document.referrer.split(/[?#]/)[0],
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  };
+  const query = new URLSearchParams(location.search);
+  for (const key of ['source', 'medium', 'campaign', 'content', 'term', 'id']) {
+    const label = query.get('utm_' + key);
+    if (label && /^[a-z0-9][a-z0-9 ._~-]{0,99}$/i.test(label)) {
+      settings['campaign_' + (key === 'campaign' ? 'name' : key)] = label;
+    }
+  }
+  // Enhanced measurement reads this destination. The form still posts through contact.js.
+  document.getElementById('ci-form')?.setAttribute('action', location.pathname);
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('set', settings);
+  gtag('js', new Date());
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PJR275XH';
+  document.head.appendChild(tag);
+
+  // The published container owns GA4 configuration and the page view.
+  function track(name, fields) {
+    gtag('event', name, fields);
+  }
+
+  // Record deliberate engagement only. No default selections or individual keystrokes.
+  function watch(id, choices, event, field) {
+    const root = document.getElementById(id);
+    if (!root) return;
+    const seen = new Set();
+    function record(e) {
+      if (e.type === 'click' && !e.target.closest('[data-tab]')) return;
+      const key = root.querySelector('[data-tab][aria-pressed="true"]')?.dataset.tab;
+      if (!choices.includes(key) || seen.has(key)) return;
+      if (id === 'estimate' && !document.getElementById('outcome').textContent.trim()) return;
+      if (id === 'plan' && document.getElementById('plan-error').textContent.trim()) return;
+      seen.add(key);
+      track(event, { [field]: key });
+    }
+    root.addEventListener('click', record);
+    root.addEventListener('change', record);
+    if (id === 'estimate') root.addEventListener('input', record);
+  }
+  const projects = ['home', 'adu', 'multi', 'development'];
+  watch('plan', projects, 'planner_start', 'project_type');
+  watch('estimate', ['value', 'sale', 'rent', 'lots'], 'estimate_ready', 'estimate_type');
+
+  // Only the existing Formspark success callback emits this event. No form contents are copied.
+  document.getElementById('inquiry')?.addEventListener('crossroads:inquiry', (e) => {
+    const { route, type } = e.detail || {};
+    if (route === 'work' && ['trade', 'individual'].includes(type)) {
+      track('work_inquiry', { work_type: type });
+    } else if (route === 'bid' && type === 'bid') {
+      track('generate_lead', { inquiry_type: 'bid' });
+    } else if (route === 'project') {
+      const known = [...projects, 'land', 'addition', 'deck', 'fence', 'epoxy', 'commercial', 'industrial'];
+      track('generate_lead', { inquiry_type: 'project', project_type: known.includes(type) ? type : 'other' });
+    }
+  });
+})();
